@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rust RT — Market</title>  <!-- Fonts & Icons -->  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">  <style>
+    :root {
+      --bg-main: #0f2027;
+      --bg-card: rgba(0,0,0,0.65);
+      --accent: #1abc9c;
+      --btn1: #f39c12;
+      --btn2: #e67e22;
+      --text: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #000000cc, #000000cc),
+      url('https://images.unsplash.com/photo-1605902711622-cfb43c44367f');
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin: 0;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--btn1), var(--btn2));
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 50px;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #ff3b3b;
+      text-shadow: 0 0 25px #ff0000aa;
+    }
+
+    .hero p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    /* Shop */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .price {
+      color: var(--accent);
+      margin: 10px 0 18px;
+      font-weight: 600;
+    }
+
+    .buy {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--btn1), var(--btn2));
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: #111;
+      padding: 25px;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 420px;
+    }
+
+    .modal-box input, .modal-box select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+    }
+
+    .pay {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff0000, #b30000);
+      border: none;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Settings */
+    .settings {
+      position: fixed;
+      right: 15px;
+      bottom: 15px;
+      z-index: 60;
+    }
+
+    .settings button {
+      padding: 14px;
+      border-radius: 50%;
+      border: none;
+      background: #ff3b3b;
+      color: #fff;
+      font-size: 1.2rem;
+    }
+
+    .settings-panel {
+      display: none;
+      background: #111;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 10px;
+      width: 260px;
+    }
+
+    footer {
+      text-align: center;
+      opacity: 0.6;
+      padding: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 2.2rem; }
+      header h1 { font-size: 1.5rem; }
+    }
+  </style></head>
+<body><header>
+  <h1>rust RT</h1>
+  <nav>
+    <button class="nav-btn"><i class="fa-solid fa-house"></i> Главная</button>
+    <button class="nav-btn"><i class="fa-solid fa-cart-shopping"></i> Магазин</button>
+    <button class="nav-btn" onclick="alert('Скоро')"><i class="fa-solid fa-gear"></i> Настройки</button>
+  </nav>
+</header><section class="hero">
+  <h2>rust RT</h2>
+  <p>Выживание • PvP • Боссы • Донат</p>
+</section><div class="container">
+  <div class="grid">
+    <div class="card">
+      <h3><i class="fa-solid fa-dragon"></i> Огненный босс</h3>
+      <div class="price">500</div>
+      <button class="buy" onclick="openModal('Огненный босс')">Купить</button>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-skull"></i> PvP-босс</h3>
+      <div class="price">400</div>
+      <button class="buy" onclick="openModal('PvP-босс')">Купить</button>
+    </div>
+  </div>
+</div><div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="item"></h3>
+    <input placeholder="Ник в игре">
+    <input placeholder="Почта">
+    <button class="pay">Оплатить</button>
+    <p style="margin-top:10px;opacity:.8">Оплата скоро будет доступна</p>
+  </div>
+</div><div class="settings">
+  <button onclick="toggleSettings()"><i class="fa-solid fa-sliders"></i></button>
+  <div class="settings-panel" id="settingsPanel">
+    <h4>Настройки</h4>
+    <button class="nav-btn" onclick="setTheme('default')">Обычный</button>
+    <button class="nav-btn" onclick="setTheme('red')">Красно-чёрный</button>
+    <button class="nav-btn" onclick="setTheme('bw')">Ч/Б</button>
+  </div>
+</div><footer>
+  © 2025 rust RT | Test market
+</footer><script>
+  function openModal(name){
+    document.getElementById('item').innerText = name;
+    document.getElementById('modal').style.display='flex';
+  }
+
+  window.onclick=e=>{
+    if(e.target.id==='modal') e.target.style.display='none';
+  }
+
+  function toggleSettings(){
+    const p=document.getElementById('settingsPanel');
+    p.style.display=p.style.display==='block'?'none':'block';
+  }
+
+  function setTheme(t){
+    if(t==='red'){
+      document.documentElement.style.setProperty('--accent','#ff0000');
+      document.documentElement.style.setProperty('--btn1','#ff0000');
+      document.documentElement.style.setProperty('--btn2','#7a0000');
+    }
+    if(t==='bw'){
+      document.documentElement.style.setProperty('--accent','#ffffff');
+      document.documentElement.style.setProperty('--btn1','#ffffff');
+      document.documentElement.style.setProperty('--btn2','#555555');
+    }
+    if(t==='default'){
+      document.documentElement.style.setProperty('--accent','#1abc9c');
+      document.documentElement.style.setProperty('--btn1','#f39c12');
+      document.documentElement.style.setProperty('--btn2','#e67e22');
+    }
+  }
+</script></body>
+</html>
